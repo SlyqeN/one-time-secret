@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="928" viewBox="0 0 290 928">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="fc_arrow" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+<path d="M 0 1.4 L 9.5 5 L 0 8.6 z" fill="#000000"/>
+</marker>
+</defs>
+<line x1="148.0" y1="66.0" x2="148.0" y2="98.0" stroke="#000000" stroke-width="2.0"/>
+<line x1="148.0" y1="198.0" x2="148.0" y2="224.0" stroke="#000000" stroke-width="2.0"/>
+<polyline points="73.0,274.0 26.0,274.0 26.0,82.0 148.0,82.0" fill="none" stroke="#000000" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#fc_arrow)"/>
+<text x="49.5" y="267.0" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="13.8" font-style="italic" fill="#000000">Нет</text>
+<polyline points="223.0,274.0 264.0,274.0 264.0,340.0 148.0,340.0 148.0,358.0" fill="none" stroke="#000000" stroke-width="2.0" stroke-linejoin="miter" marker-end="url(#fc_arrow)"/>
+<text x="243.5" y="267.0" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="13.8" font-style="italic" fill="#000000">Да</text>
+<line x1="148.0" y1="458.0" x2="148.0" y2="484.0" stroke="#000000" stroke-width="2.0"/>
+<line x1="148.0" y1="584.0" x2="148.0" y2="610.0" stroke="#000000" stroke-width="2.0"/>
+<line x1="148.0" y1="710.0" x2="148.0" y2="736.0" stroke="#000000" stroke-width="2.0"/>
+<line x1="148.0" y1="836.0" x2="148.0" y2="862.0" stroke="#000000" stroke-width="2.0"/>
+<rect x="73.0" y="16.0" width="150" height="50" rx="25.0" ry="25.0" fill="#ffffff" stroke="#000000" stroke-width="2.0"/>
+<text x="148.0" y="46.8" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="16.5" font-style="italic" fill="#000000">Начало</text>
+<polygon points="89.0,98.0 223.0,98.0 207.0,198.0 73.0,198.0" fill="#ffffff" stroke="#000000" stroke-width="2.0"/>
+<text x="148.0" y="136.1" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">Ввод секрета,</text>
+<text x="148.0" y="152.9" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">файла (≤ 2 МБ),</text>
+<text x="148.0" y="169.7" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">TTL и пароля</text>
+<polygon points="148.0,224.0 223.0,274.0 148.0,324.0 73.0,274.0" fill="#ffffff" stroke="#000000" stroke-width="2.0"/>
+<text x="148.0" y="263.0" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="13.6" font-style="italic" fill="#000000">Данные</text>
+<text x="148.0" y="278.8" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="13.6" font-style="italic" fill="#000000">введены</text>
+<text x="148.0" y="294.6" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="13.6" font-style="italic" fill="#000000">корректно?</text>
+<rect x="73.0" y="358.0" width="150" height="100" fill="#ffffff" stroke="#000000" stroke-width="2.0"/>
+<line x1="84.0" y1="358.0" x2="84.0" y2="458.0" stroke="#000000" stroke-width="2.0"/>
+<line x1="212.0" y1="358.0" x2="212.0" y2="458.0" stroke="#000000" stroke-width="2.0"/>
+<text x="148.0" y="396.1" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">Клиентское</text>
+<text x="148.0" y="412.9" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">шифрование</text>
+<text x="148.0" y="429.7" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">AES-256-GCM</text>
+<rect x="73.0" y="484.0" width="150" height="100" fill="#ffffff" stroke="#000000" stroke-width="2.0"/>
+<line x1="84.0" y1="484.0" x2="84.0" y2="584.0" stroke="#000000" stroke-width="2.0"/>
+<line x1="212.0" y1="484.0" x2="212.0" y2="584.0" stroke="#000000" stroke-width="2.0"/>
+<text x="148.0" y="522.1" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">Серверное</text>
+<text x="148.0" y="538.9" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">шифрование и</text>
+<text x="148.0" y="555.7" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">запись в БД</text>
+<rect x="73.0" y="610.0" width="150" height="100" fill="#ffffff" stroke="#000000" stroke-width="2.0"/>
+<line x1="84.0" y1="610.0" x2="84.0" y2="710.0" stroke="#000000" stroke-width="2.0"/>
+<line x1="212.0" y1="610.0" x2="212.0" y2="710.0" stroke="#000000" stroke-width="2.0"/>
+<text x="148.0" y="648.1" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">Формирование</text>
+<text x="148.0" y="664.9" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">ссылки #key</text>
+<text x="148.0" y="681.7" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">и QR-кода</text>
+<polygon points="89.0,736.0 223.0,736.0 207.0,836.0 73.0,836.0" fill="#ffffff" stroke="#000000" stroke-width="2.0"/>
+<text x="148.0" y="774.1" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">Вывод ссылки</text>
+<text x="148.0" y="790.9" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">и QR-кода</text>
+<text x="148.0" y="807.7" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="14.0" font-style="italic" fill="#000000">на экран</text>
+<rect x="73.0" y="862.0" width="150" height="50" rx="25.0" ry="25.0" fill="#ffffff" stroke="#000000" stroke-width="2.0"/>
+<text x="148.0" y="892.8" text-anchor="middle" font-family="Arial Narrow, Liberation Sans Narrow, DejaVu Sans Condensed, sans-serif" font-size="16.5" font-style="italic" fill="#000000">Конец</text>
+</svg>

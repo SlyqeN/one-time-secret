@@ -1,0 +1,44 @@
+digraph UseCase {
+  graph [rankdir=LR, pad="0.35", nodesep="0.35", ranksep="0.9", bgcolor="#ffffff", fontname="DejaVu Sans", fontsize=14];
+  node [fontname="DejaVu Sans", fontsize=11, penwidth=1.4];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#334155", penwidth=1.2];
+
+  guest [shape=box, style="rounded,filled", fillcolor="#e2e8f0", color="#1e293b", label="Неавторизованный\nпользователь (Гость)"];
+  user [shape=box, style="rounded,filled", fillcolor="#dcfce7", color="#166534", label="Авторизованный\nпользователь"];
+  admin [shape=box, style="rounded,filled", fillcolor="#fee2e2", color="#991b1b", label="Администратор\nсистемы"];
+
+  subgraph cluster_uc {
+    label="Система одноразовой передачи секретов «Secretik»";
+    style="rounded";
+    color="#475569";
+    bgcolor="#fcfaf5";
+    node [shape=ellipse, style="filled", fillcolor="#ffffff", color="#1e293b"];
+
+    uc1 [label="Создание зашифрованного секрета\nи вложение файла (до 2 МБ)"];
+    uc2 [label="Генерация одноразовой ссылки\nи скачивание QR-кода (PNG/SVG)"];
+    uc3 [label="Однократное вскрытие секрета\n(с проверкой пароля)"];
+    uc4 [label="Досрочное уничтожение секрета\n(Manual Burn)"];
+    uc5 [label="Просмотр личного реестра секретов\nи контроль статуса прочтения"];
+    uc6 [label="Выгрузка выборки секретов\nв форматах Excel (.xlsx) и CSV"];
+    uc7 [label="Управление пользователями и ролями\n(добавление, блокировка, смена роли)"];
+    uc8 [label="Управление справочником сроков\nхранения (ttl_policies)"];
+    uc9 [label="Мониторинг сводной статистики\nи журнала событий безопасности"];
+  }
+
+  guest -> uc1;
+  guest -> uc2;
+  guest -> uc3;
+  guest -> uc4;
+
+  user -> uc1;
+  user -> uc2;
+  user -> uc4;
+  user -> uc5;
+  user -> uc6;
+
+  admin -> uc5;
+  admin -> uc6;
+  admin -> uc7;
+  admin -> uc8;
+  admin -> uc9;
+}

@@ -1,0 +1,13 @@
+.git
+.env
+.env.local
+bin/
+docs/
+tests/
+/server
+/server.exe
+server.log
+pgdata/
+node_modules/
+__pycache__/
+qa-output/

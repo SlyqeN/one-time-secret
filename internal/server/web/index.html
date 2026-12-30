@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Secretik — одноразовая передача паролей и файлов</title>
+  <meta name="description" content="Передайте пароль или файл одноразовой ссылкой. Шифрование в браузере, удаление после прочтения.">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151513" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/GolosText-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/qr.js" defer></script>
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-seal" viewBox="0 0 32 32"><path d="M16 2.5l2.6 2.2 3.4-.4 1.3 3.2 3.2 1.3-.4 3.4 2.2 2.6-2.2 2.6.4 3.4-3.2 1.3-1.3 3.2-3.4-.4L16 29.5l-2.6-2.2-3.4.4-1.3-3.2-3.2-1.3.4-3.4L3.7 16l2.2-2.6-.4-3.4 3.2-1.3L10 5.5l3.4.4z" fill="currentColor"/><path d="M11.5 16.2l3 3 6-6.4" fill="none" stroke="var(--seal-ink, #fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.5 3.5V9H19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18.5h2M18.5 14H20" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l1 13h9l1-13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 17.5 5-4.5 4 3.5 3-2.5 4.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#view">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="Secretik — на главную">
+        <svg class="brand-seal" width="26" height="26" aria-hidden="true"><use href="#i-seal"/></svg>
+        <span>Secretik</span>
+      </a>
+      <nav class="mainnav" aria-label="Основная навигация">
+        <a href="#/" data-nav="create">Новый секрет</a>
+        <a href="#/my" data-nav="my" data-role="user" hidden>Мои секреты</a>
+        <a href="#/admin" data-nav="admin" data-role="admin" hidden>Администрирование</a>
+      </nav>
+      <div class="session" id="session">
+        <a class="btn btn-quiet btn-sm" href="#/login" id="session-login">Войти</a>
+        <div class="session-user" id="session-user" hidden>
+          <span class="session-name"><span id="session-name"></span><span class="session-role" id="session-role"></span></span>
+          <button type="button" class="btn btn-quiet btn-sm" id="session-logout">Выйти</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1" aria-live="polite"></main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>Secretik</p>
+      <p class="footer-meta">Сервис защищённой одноразовой передачи данных</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="dialog-body">
+      <h2 id="confirm-title" class="dialog-title"></h2>
+      <p id="confirm-text" class="dialog-text"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="btn btn-quiet" id="confirm-cancel">Отмена</button>
+        <button type="submit" value="ok" class="btn btn-primary" id="confirm-ok">Подтвердить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="form-dialog" class="dialog dialog-wide" aria-labelledby="form-dialog-title">
+    <form method="dialog" class="dialog-body" id="form-dialog-form" novalidate>
+      <h2 id="form-dialog-title" class="dialog-title"></h2>
+      <div id="form-dialog-fields" class="stack"></div>
+      <p class="feedback feedback-error" id="form-dialog-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-quiet" id="form-dialog-cancel">Отмена</button>
+        <button type="submit" value="ok" class="btn btn-primary" id="form-dialog-ok">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ================= Создание секрета ================= -->
+  <template id="tpl-create">
+    <section class="create-layout" aria-labelledby="create-title">
+      <div class="create-intro">
+        <h1 id="create-title" class="display">Пароль уходит<br> один раз — и&nbsp;исчезает.</h1>
+        <p class="lead">Секрет шифруется прямо в браузере. В переписке останется только ссылка, которая перестанет работать после первого открытия.</p>
+        <ol class="steps">
+          <li><span class="step-num">01</span><div><strong>Шифрование у вас</strong><p>Ключ AES-256 создаётся в браузере и не уходит на сервер.</p></div></li>
+          <li><span class="step-num">02</span><div><strong>Ссылка с ключом</strong><p>Ключ записан в часть ссылки после «#» — сервер её не видит.</p></div></li>
+          <li><span class="step-num">03</span><div><strong>Одно прочтение</strong><p>После открытия зашифрованные данные стираются из базы.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="sheet composer" data-part="composer">
+        <form class="stack" data-part="form" novalidate>
+          <div class="sheet-head">
+            <h2 class="sheet-title">Новый секрет</h2>
+            <span class="sheet-meta" data-part="owner-note"></span>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="secret-text">Сообщение</label>
+              <span class="field-hint mono" data-part="counter" id="secret-counter" aria-live="polite">0 / 10 000</span>
+            </div>
+            <textarea id="secret-text" name="secret-text" rows="7" maxlength="10000" autocomplete="off" spellcheck="false"
+              placeholder="Пароль, токен, данные карты — то, что не должно остаться в чате…" aria-describedby="secret-counter"></textarea>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <span class="label" id="file-label">Файл</span>
+              <span class="field-hint">до 2 МБ, необязательно</span>
+            </div>
+            <label class="dropzone" data-part="dropzone">
+              <input type="file" name="secret-file" class="visually-hidden" data-part="file" aria-labelledby="file-label">
+              <svg width="20" height="20" aria-hidden="true"><use href="#i-file"/></svg>
+              <span data-part="drop-text">Перетащите файл или <u>выберите</u></span>
+            </label>
+            <div class="file-chip" data-part="file-chip" hidden>
+              <svg width="18" height="18" aria-hidden="true"><use href="#i-file"/></svg>
+              <span class="file-chip-name" data-part="file-name"></span>
+              <span class="file-chip-size mono" data-part="file-size"></span>
+              <button type="button" class="icon-btn" data-part="file-remove" aria-label="Убрать файл"><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="secret-ttl">Хранить не дольше</label>
+              <select id="secret-ttl" name="secret-ttl" data-part="ttl"></select>
+            </div>
+            <div class="field">
+              <div class="field-row">
+                <label for="secret-password">Пароль</label>
+                <span class="field-hint">необязательно</span>
+              </div>
+              <div class="input-affix">
+                <input type="password" id="secret-password" name="secret-password" autocomplete="new-password" spellcheck="false" placeholder="Сообщите отдельно">
+                <button type="button" class="icon-btn" data-part="toggle-password" aria-label="Показать пароль" aria-pressed="false"><svg width="18" height="18" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" data-part="label-field" hidden>
+            <div class="field-row">
+              <label for="secret-label">Заметка для себя</label>
+              <span class="field-hint">видна только вам</span>
+            </div>
+            <input type="text" id="secret-label" name="secret-label" maxlength="80" autocomplete="off" placeholder="Например: Доступ к тестовому серверу">
+          </div>
+
+          <p class="feedback feedback-error" data-part="error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" data-part="submit">Зашифровать и создать ссылку</button>
+          <p class="fine-print" data-part="guest-note">
+            <a href="#/login">Войдите</a>, чтобы видеть, прочитан ли секрет, и уничтожать его досрочно.
+          </p>
+        </form>
+
+        <div class="result" data-part="result" hidden tabindex="-1" aria-labelledby="result-title">
+          <div class="result-head">
+            <div class="stamp" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="88" height="88">
+                <defs><path id="stamp-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+                <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <text font-size="10.5" letter-spacing="2.4" fill="currentColor"><textPath href="#stamp-circle">ЗАПЕЧАТАНО · ОДНОРАЗОВО · ЗАПЕЧАТАНО ·</textPath></text>
+                <path d="M47 61l9 9 18-20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="sheet-title" id="result-title">Ссылка готова</h2>
+              <p class="muted">Отправьте ссылку получателю. Она сработает только один раз.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="result-link">Ссылка на секрет</label>
+            <div class="copy-row">
+              <input type="url" id="result-link" name="result-link" readonly class="mono" data-part="link" autocomplete="off">
+              <button type="button" class="btn btn-primary" data-part="copy"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>Копировать</button>
+            </div>
+          </div>
+          <dl class="facts">
+            <div><dt>Срок хранения</dt><dd data-part="r-ttl"></dd></div>
+            <div><dt>Удалится</dt><dd data-part="r-expires" class="mono"></dd></div>
+            <div><dt>Пароль</dt><dd data-part="r-password"></dd></div>
+          </dl>
+          <p class="feedback feedback-warn" data-part="local-warning" hidden></p>
+          <div class="qr-block">
+            <div class="qr-frame" data-part="qr" role="img" aria-label="QR-код ссылки"></div>
+            <div class="qr-side">
+              <p>Отсканируйте QR-код камерой смартфона или сохраните его в файл.</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-quiet btn-sm" data-part="qr-png"><svg width="16" height="16" aria-hidden="true"><use href="#i-download"/></svg>PNG</button>
+                <button type="button" class="btn btn-quiet btn-sm" data-part="qr-svg"><svg width="16" height="16" aria-hidden="true"><use href="#i-download"/></svg>SVG</button>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-quiet" data-part="again"><svg width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg>Ещё один секрет</button>
+            <a class="btn btn-quiet" href="#/my" data-part="to-my" hidden>Мои секреты</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= Получение секрета ================= -->
+  <template id="tpl-open">
+    <section class="narrow" aria-labelledby="open-title">
+      <div class="sheet envelope" data-part="card">
+        <div class="envelope-flap" aria-hidden="true"><svg class="envelope-seal" width="56" height="56"><use href="#i-seal"/></svg></div>
+        <div class="stack" data-part="prompt">
+          <h1 class="sheet-title" id="open-title">Вам передали секрет</h1>
+          <dl class="facts facts-inline">
+            <div><dt>Номер</dt><dd class="mono" data-part="slug"></dd></div>
+            <div><dt>Удалится</dt><dd class="mono" data-part="expires">—</dd></div>
+          </dl>
+          <p class="muted">Открыть можно один раз. Сразу после этого данные будут удалены с сервера.</p>
+          <form class="stack" data-part="form" novalidate>
+            <div class="field" data-part="password-field" hidden>
+              <label for="open-password">Пароль от отправителя</label>
+              <input type="password" id="open-password" name="open-password" autocomplete="off" spellcheck="false" aria-describedby="open-attempts">
+              <span class="field-hint" id="open-attempts">Осталось попыток: <b data-part="attempts">3</b>. После трёх ошибок секрет уничтожается.</span>
+            </div>
+            <p class="feedback feedback-error" data-part="error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-block" data-part="reveal">Вскрыть и прочитать</button>
+            <button type="button" class="btn btn-danger-quiet btn-block" data-part="burn">Уничтожить, не читая</button>
+          </form>
+        </div>
+
+        <div class="stack" data-part="revealed" hidden tabindex="-1">
+          <h1 class="sheet-title">Секрет вскрыт</h1>
+          <p class="muted">Копия на сервере уже удалена. Сохраните нужное — второй раз ссылка не откроется.</p>
+          <div class="secret-text mono" data-part="text" tabindex="0" role="region" aria-label="Текст секрета"></div>
+          <div class="file-card" data-part="file" hidden>
+            <svg width="22" height="22" aria-hidden="true"><use href="#i-file"/></svg>
+            <div class="file-card-info"><strong data-part="file-name"></strong><span class="mono" data-part="file-size"></span></div>
+            <button type="button" class="btn btn-primary btn-sm" data-part="download"><svg width="16" height="16" aria-hidden="true"><use href="#i-download"/></svg>Скачать</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-part="copy"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>Копировать текст</button>
+            <button type="button" class="btn btn-quiet" data-part="hide">Скрыть с экрана</button>
+          </div>
+        </div>
+
+        <div class="stack" data-part="gone" hidden tabindex="-1">
+          <h1 class="sheet-title" data-part="gone-title">Секрет недоступен</h1>
+          <p class="muted" data-part="gone-text">Его уже прочитали, уничтожили или истёк срок хранения. Попросите отправителя создать новую ссылку.</p>
+          <a class="btn btn-quiet" href="#/">Создать свой секрет</a>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= Вход / регистрация ================= -->
+  <template id="tpl-login">
+    <section class="narrow narrow-sm" aria-labelledby="login-title">
+      <div class="sheet">
+        <form class="stack" data-part="form" novalidate>
+          <h1 class="sheet-title" id="login-title">Вход</h1>
+          <p class="muted">Учётная запись нужна, чтобы отслеживать свои секреты. Получателю входить не нужно.</p>
+          <div class="field">
+            <label for="login-login">Логин</label>
+            <input type="text" id="login-login" name="login" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Пароль</label>
+            <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+          </div>
+          <p class="feedback feedback-error" data-part="error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" data-part="submit">Войти</button>
+          <p class="fine-print">Нет учётной записи? <a href="#/register">Зарегистрироваться</a></p>
+        </form>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-register">
+    <section class="narrow narrow-sm" aria-labelledby="register-title">
+      <div class="sheet">
+        <form class="stack" data-part="form" novalidate>
+          <h1 class="sheet-title" id="register-title">Регистрация</h1>
+          <div class="field">
+            <label for="reg-login">Логин</label>
+            <input type="text" id="reg-login" name="login" autocomplete="username" autocapitalize="off" spellcheck="false" required minlength="3" maxlength="32" aria-describedby="reg-login-hint">
+            <span class="field-hint" id="reg-login-hint">3–32 символа: латиница, цифры, точка, дефис, «_»</span>
+          </div>
+          <div class="field">
+            <label for="reg-name">Как к вам обращаться</label>
+            <input type="text" id="reg-name" name="display_name" autocomplete="name" required maxlength="64">
+          </div>
+          <div class="field">
+            <label for="reg-password">Пароль</label>
+            <input type="password" id="reg-password" name="password" autocomplete="new-password" required minlength="8" aria-describedby="reg-password-hint">
+            <span class="field-hint" id="reg-password-hint">Не короче 8 символов</span>
+          </div>
+          <p class="feedback feedback-error" data-part="error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" data-part="submit">Создать учётную запись</button>
+          <p class="fine-print">Уже есть учётная запись? <a href="#/login">Войти</a></p>
+        </form>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= Мои секреты ================= -->
+  <template id="tpl-my">
+    <section class="wide" aria-labelledby="my-title">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="my-title">Мои секреты</h1>
+          <p class="muted">История и статусы созданных вами ссылок.</p>
+        </div>
+        <a class="btn btn-primary" href="#/"><svg width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg>Новый секрет</a>
+      </div>
+      <div class="tally" data-part="stats"></div>
+      <div class="toolbar">
+        <div class="segmented" role="group" aria-label="Фильтр по статусу" data-part="filter"></div>
+        <label class="search">
+          <span class="visually-hidden">Поиск по номеру или заметке</span>
+          <input type="search" name="my-search" placeholder="Номер или заметка" data-part="search" autocomplete="off">
+        </label>
+      </div>
+      <div class="table-wrap" data-part="list"></div>
+    </section>
+  </template>
+
+  <!-- ================= Администрирование ================= -->
+  <template id="tpl-admin">
+    <section class="wide" aria-labelledby="admin-title">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="admin-title">Администрирование</h1>
+          <p class="muted">Управление пользователями, сроками хранения, журналом событий и отчётами.</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Разделы администрирования" data-part="tabs">
+        <button type="button" role="tab" data-tab="overview">Обзор</button>
+        <button type="button" role="tab" data-tab="secrets">Секреты</button>
+        <button type="button" role="tab" data-tab="users">Пользователи</button>
+        <button type="button" role="tab" data-tab="policies">Сроки хранения</button>
+        <button type="button" role="tab" data-tab="events">Журнал</button>
+        <button type="button" role="tab" data-tab="reports">Отчёты</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" data-part="panel" tabindex="-1"></div>
+    </section>
+  </template>
+
+  <!-- ================= QR-сканер ================= -->
+  <template id="tpl-scan">
+    <section class="wide" aria-labelledby="scan-title">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="scan-title">QR-сканер</h1>
+          <p class="muted">Наведите камеру телефона на QR-код секрета — ссылка откроется здесь же. Или создайте QR-код для любой ссылки и сохраните его.</p>
+        </div>
+      </div>
+      <div class="scan-layout">
+        <div class="sheet stack">
+          <h2 class="sheet-title">Считать код</h2>
+          <div class="viewfinder" data-part="viewfinder">
+            <video data-part="video" playsinline muted aria-label="Изображение с камеры"></video>
+            <div class="viewfinder-frame" aria-hidden="true"></div>
+            <p class="viewfinder-idle" data-part="idle">Камера выключена</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-part="start"><svg width="16" height="16" aria-hidden="true"><use href="#i-camera"/></svg>Включить камеру</button>
+            <button type="button" class="btn btn-quiet" data-part="torch" aria-pressed="false" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-flash"/></svg>Подсветка</button>
+            <label class="btn btn-quiet">
+              <input type="file" accept="image/*" class="visually-hidden" name="qr-image" data-part="image">
+              <svg width="16" height="16" aria-hidden="true"><use href="#i-image"/></svg>Из фото
+            </label>
+          </div>
+          <dl class="facts facts-inline" data-part="caps" hidden>
+            <div><dt>Автофокус</dt><dd data-part="cap-focus">—</dd></div>
+            <div><dt>Подсветка</dt><dd data-part="cap-torch">—</dd></div>
+            <div><dt>Распознавание</dt><dd data-part="cap-engine">—</dd></div>
+          </dl>
+          <p class="feedback" data-part="status" role="status" hidden></p>
+        </div>
+        <div class="sheet stack">
+          <h2 class="sheet-title">Создать код</h2>
+          <div class="field">
+            <label for="qr-text">Ссылка или текст</label>
+            <textarea id="qr-text" name="qr-text" rows="3" autocomplete="off" spellcheck="false" placeholder="https://…"></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" data-part="generate"><svg width="16" height="16" aria-hidden="true"><use href="#i-qr"/></svg>Сгенерировать</button>
+          <div class="qr-block" data-part="gen-result" hidden>
+            <div class="qr-frame" data-part="gen-qr" role="img" aria-label="Сгенерированный QR-код"></div>
+            <div class="qr-side">
+              <p>Код сохраняется в «Загрузки» телефона или компьютера.</p>
+              <button type="button" class="btn btn-quiet btn-sm" data-part="gen-save"><svg width="16" height="16" aria-hidden="true"><use href="#i-download"/></svg>Сохранить PNG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-notfound">
+    <section class="narrow">
+      <div class="sheet stack">
+        <h1 class="sheet-title">Страница не найдена</h1>
+        <p class="muted">Проверьте адрес или вернитесь на главную.</p>
+        <a class="btn btn-quiet" href="#/">На главную</a>
+      </div>
+    </section>
+  </template>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Binaries & logs
+bin/
+/server
+/server.exe
+*.exe
+*.test
+server.log
+
+# Environment files
+.env
+.env.local
+
+# Docker volumes
+pgdata/
+
+# Frontend test tooling (not required in production)
+node_modules/
+__pycache__/
+qa-output/

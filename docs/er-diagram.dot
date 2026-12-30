@@ -1,0 +1,119 @@
+digraph ER_Secretik {
+  graph [
+    rankdir=LR,
+    pad="0.4",
+    nodesep="0.55",
+    ranksep="0.9",
+    bgcolor="#ffffff",
+    fontname="DejaVu Sans",
+    fontsize=16,
+    label="Структура базы данных системы защищённой передачи конфиденциальных данных «Secretik» (8 связанных таблиц, 3НФ)",
+    labelloc=t
+  ];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [color="#334155", penwidth=1.5, fontname="DejaVu Sans", fontsize=10];
+
+  roles [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#1e293b" BGCOLOR="#f8fafc">
+      <TR><TD COLSPAN="3" BGCOLOR="#1e293b"><FONT COLOR="#ffffff"><B>roles (Справочник ролей)</B></FONT></TD></TR>
+      <TR><TD><B>PK</B></TD><TD ALIGN="LEFT">id</TD><TD ALIGN="LEFT">SMALLSERIAL</TD></TR>
+      <TR><TD>UQ</TD><TD ALIGN="LEFT">code</TD><TD ALIGN="LEFT">VARCHAR(16)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">VARCHAR(64)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">description</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+    </TABLE>
+  >];
+
+  users [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#1e293b" BGCOLOR="#f8fafc">
+      <TR><TD COLSPAN="3" BGCOLOR="#1e293b"><FONT COLOR="#ffffff"><B>users (Пользователи)</B></FONT></TD></TR>
+      <TR><TD><B>PK</B></TD><TD ALIGN="LEFT">id</TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+      <TR><TD><B>FK</B></TD><TD ALIGN="LEFT">role_id</TD><TD ALIGN="LEFT">SMALLINT</TD></TR>
+      <TR><TD>UQ</TD><TD ALIGN="LEFT">login</TD><TD ALIGN="LEFT">VARCHAR(32)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">display_name</TD><TD ALIGN="LEFT">VARCHAR(64)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">password_hash</TD><TD ALIGN="LEFT">VARCHAR(72)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">is_active</TD><TD ALIGN="LEFT">BOOLEAN</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">created_at</TD><TD ALIGN="LEFT">TIMESTAMPTZ</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">last_login_at</TD><TD ALIGN="LEFT">TIMESTAMPTZ</TD></TR>
+    </TABLE>
+  >];
+
+  ttl_policies [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#1e293b" BGCOLOR="#f8fafc">
+      <TR><TD COLSPAN="3" BGCOLOR="#1e293b"><FONT COLOR="#ffffff"><B>ttl_policies (Сроки хранения)</B></FONT></TD></TR>
+      <TR><TD><B>PK</B></TD><TD ALIGN="LEFT">id</TD><TD ALIGN="LEFT">SMALLSERIAL</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">label</TD><TD ALIGN="LEFT">VARCHAR(32)</TD></TR>
+      <TR><TD>UQ</TD><TD ALIGN="LEFT">minutes</TD><TD ALIGN="LEFT">INT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">is_default</TD><TD ALIGN="LEFT">BOOLEAN</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">is_active</TD><TD ALIGN="LEFT">BOOLEAN</TD></TR>
+    </TABLE>
+  >];
+
+  secret_statuses [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#1e293b" BGCOLOR="#f8fafc">
+      <TR><TD COLSPAN="3" BGCOLOR="#1e293b"><FONT COLOR="#ffffff"><B>secret_statuses (Статусы)</B></FONT></TD></TR>
+      <TR><TD><B>PK</B></TD><TD ALIGN="LEFT">id</TD><TD ALIGN="LEFT">SMALLSERIAL</TD></TR>
+      <TR><TD>UQ</TD><TD ALIGN="LEFT">code</TD><TD ALIGN="LEFT">VARCHAR(16)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">VARCHAR(64)</TD></TR>
+    </TABLE>
+  >];
+
+  secrets [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#991b1b" BGCOLOR="#fffaf5">
+      <TR><TD COLSPAN="3" BGCOLOR="#991b1b"><FONT COLOR="#ffffff"><B>secrets (Метаданные секретов)</B></FONT></TD></TR>
+      <TR><TD><B>PK</B></TD><TD ALIGN="LEFT">id</TD><TD ALIGN="LEFT">BIGSERIAL</TD></TR>
+      <TR><TD>UQ</TD><TD ALIGN="LEFT">slug</TD><TD ALIGN="LEFT">VARCHAR(16)</TD></TR>
+      <TR><TD><B>FK</B></TD><TD ALIGN="LEFT">owner_id</TD><TD ALIGN="LEFT">INT NULL</TD></TR>
+      <TR><TD><B>FK</B></TD><TD ALIGN="LEFT">ttl_policy_id</TD><TD ALIGN="LEFT">SMALLINT</TD></TR>
+      <TR><TD><B>FK</B></TD><TD ALIGN="LEFT">status_id</TD><TD ALIGN="LEFT">SMALLINT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">label</TD><TD ALIGN="LEFT">VARCHAR(80)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">has_password</TD><TD ALIGN="LEFT">BOOLEAN</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">has_attachment</TD><TD ALIGN="LEFT">BOOLEAN</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">payload_size</TD><TD ALIGN="LEFT">INT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">failed_attempts</TD><TD ALIGN="LEFT">SMALLINT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">created_at</TD><TD ALIGN="LEFT">TIMESTAMPTZ</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">expires_at</TD><TD ALIGN="LEFT">TIMESTAMPTZ</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">closed_at</TD><TD ALIGN="LEFT">TIMESTAMPTZ NULL</TD></TR>
+    </TABLE>
+  >];
+
+  secret_payloads [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#991b1b" BGCOLOR="#fffaf5">
+      <TR><TD COLSPAN="3" BGCOLOR="#991b1b"><FONT COLOR="#ffffff"><B>secret_payloads (Одноразовый шифротекст)</B></FONT></TD></TR>
+      <TR><TD><B>PK, FK</B></TD><TD ALIGN="LEFT">secret_id</TD><TD ALIGN="LEFT">BIGINT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">ciphertext</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">password_hash</TD><TD ALIGN="LEFT">VARCHAR(72) NULL</TD></TR>
+    </TABLE>
+  >];
+
+  event_types [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#1e293b" BGCOLOR="#f8fafc">
+      <TR><TD COLSPAN="3" BGCOLOR="#1e293b"><FONT COLOR="#ffffff"><B>event_types (Типы событий)</B></FONT></TD></TR>
+      <TR><TD><B>PK</B></TD><TD ALIGN="LEFT">id</TD><TD ALIGN="LEFT">SMALLSERIAL</TD></TR>
+      <TR><TD>UQ</TD><TD ALIGN="LEFT">code</TD><TD ALIGN="LEFT">VARCHAR(24)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">VARCHAR(64)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">severity</TD><TD ALIGN="LEFT">VARCHAR(8)</TD></TR>
+    </TABLE>
+  >];
+
+  access_events [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#1e293b" BGCOLOR="#f8fafc">
+      <TR><TD COLSPAN="3" BGCOLOR="#1e293b"><FONT COLOR="#ffffff"><B>access_events (Журнал событий)</B></FONT></TD></TR>
+      <TR><TD><B>PK</B></TD><TD ALIGN="LEFT">id</TD><TD ALIGN="LEFT">BIGSERIAL</TD></TR>
+      <TR><TD><B>FK</B></TD><TD ALIGN="LEFT">secret_id</TD><TD ALIGN="LEFT">BIGINT NULL</TD></TR>
+      <TR><TD><B>FK</B></TD><TD ALIGN="LEFT">event_type_id</TD><TD ALIGN="LEFT">SMALLINT</TD></TR>
+      <TR><TD><B>FK</B></TD><TD ALIGN="LEFT">user_id</TD><TD ALIGN="LEFT">INT NULL</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">client_hash</TD><TD ALIGN="LEFT">CHAR(12)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">details</TD><TD ALIGN="LEFT">VARCHAR(200)</TD></TR>
+      <TR><TD></TD><TD ALIGN="LEFT">created_at</TD><TD ALIGN="LEFT">TIMESTAMPTZ</TD></TR>
+    </TABLE>
+  >];
+
+  roles -> users [label="1 : M"];
+  users -> secrets [label="1 : M"];
+  ttl_policies -> secrets [label="1 : M"];
+  secret_statuses -> secrets [label="1 : M"];
+  secrets -> secret_payloads [label="1 : 0..1\n(удаляется при прочтении)"];
+  secrets -> access_events [label="1 : M"];
+  users -> access_events [label="1 : M"];
+  event_types -> access_events [label="1 : M"];
+}

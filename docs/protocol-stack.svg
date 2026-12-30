@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="330" viewBox="0 0 1056 330">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="24" y="20" width="484" height="288" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+<line x1="24" y1="58" x2="508" y2="58" stroke="#000000" stroke-width="1.5"/>
+<text x="266.0" y="43.4" text-anchor="middle" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" fill="#000000">Стек «Клиент – Сервер Go»</text>
+<line x1="240" y1="58" x2="240" y2="108" stroke="#000000" stroke-width="1.0"/>
+<text x="38.0" y="86.8" text-anchor="start" font-family="DejaVu Sans" font-size="11.0" font-weight="bold" fill="#000000">Прикладной уровень</text>
+<text x="254.0" y="86.8" text-anchor="start" font-family="DejaVu Sans" font-size="10.8" fill="#000000">HTTP/1.1, HTTPS, REST API (JSON)</text>
+<line x1="24" y1="108" x2="508" y2="108" stroke="#000000" stroke-width="1.0"/>
+<line x1="240" y1="108" x2="240" y2="158" stroke="#000000" stroke-width="1.0"/>
+<text x="38.0" y="136.8" text-anchor="start" font-family="DejaVu Sans" font-size="11.0" font-weight="bold" fill="#000000">Защита данных</text>
+<text x="254.0" y="136.8" text-anchor="start" font-family="DejaVu Sans" font-size="10.8" fill="#000000">TLS 1.2/1.3 + AES-256-GCM (Web Crypto)</text>
+<line x1="24" y1="158" x2="508" y2="158" stroke="#000000" stroke-width="1.0"/>
+<line x1="240" y1="158" x2="240" y2="208" stroke="#000000" stroke-width="1.0"/>
+<text x="38.0" y="186.8" text-anchor="start" font-family="DejaVu Sans" font-size="11.0" font-weight="bold" fill="#000000">Транспортный уровень</text>
+<text x="254.0" y="186.8" text-anchor="start" font-family="DejaVu Sans" font-size="10.8" fill="#000000">TCP (порты 8888 / 443)</text>
+<line x1="24" y1="208" x2="508" y2="208" stroke="#000000" stroke-width="1.0"/>
+<line x1="240" y1="208" x2="240" y2="258" stroke="#000000" stroke-width="1.0"/>
+<text x="38.0" y="236.8" text-anchor="start" font-family="DejaVu Sans" font-size="11.0" font-weight="bold" fill="#000000">Сетевой уровень</text>
+<text x="254.0" y="236.8" text-anchor="start" font-family="DejaVu Sans" font-size="10.8" fill="#000000">IPv4 / IPv6</text>
+<line x1="24" y1="258" x2="508" y2="258" stroke="#000000" stroke-width="1.0"/>
+<line x1="240" y1="258" x2="240" y2="308" stroke="#000000" stroke-width="1.0"/>
+<text x="38.0" y="286.9" text-anchor="start" font-family="DejaVu Sans" font-size="11.0" font-weight="bold" fill="#000000">Канальный уровень</text>
+<text x="254.0" y="286.8" text-anchor="start" font-family="DejaVu Sans" font-size="10.8" fill="#000000">Ethernet / Wi-Fi (IEEE 802.3 / 802.11)</text>
+<rect x="548" y="20" width="484" height="288" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+<line x1="548" y1="58" x2="1032" y2="58" stroke="#000000" stroke-width="1.5"/>
+<text x="790.0" y="43.4" text-anchor="middle" font-family="DejaVu Sans" font-size="12.5" font-weight="bold" fill="#000000">Стек «Сервер Go – СУБД PostgreSQL»</text>
+<line x1="764" y1="58" x2="764" y2="108" stroke="#000000" stroke-width="1.0"/>
+<text x="562.0" y="86.8" text-anchor="start" font-family="DejaVu Sans" font-size="11.0" font-weight="bold" fill="#000000">Прикладной уровень</text>
+<text x="778.0" y="86.8" text-anchor="start" font-family="DejaVu Sans" font-size="10.8" fill="#000000">PostgreSQL Wire Protocol v3 (lib/pq)</text>
+<line x1="548" y1="108" x2="1032" y2="108" stroke="#000000" stroke-width="1.0"/>
+<line x1="764" y1="108" x2="764" y2="158" stroke="#000000" stroke-width="1.0"/>
+<text x="562.0" y="136.8" text-anchor="start" font-family="DejaVu Sans" font-size="11.0" font-weight="bold" fill="#000000">Уровень пула и транзакций</text>
+<text x="778.0" y="136.8" text-anchor="start" font-family="DejaVu Sans" font-size="10.8" fill="#000000">database/sql (MaxOpen=25, sql.Tx)</text>
+<line x1="548" y1="158" x2="1032" y2="158" stroke="#000000" stroke-width="1.0"/>
+<line x1="764" y1="158" x2="764" y2="208" stroke="#000000" stroke-width="1.0"/>
+<text x="562.0" y="186.8" text-anchor="start" font-family="DejaVu Sans" font-size="11.0" font-weight="bold" fill="#000000">Транспортный уровень</text>
+<text x="778.0" y="186.8" text-anchor="start" font-family="DejaVu Sans" font-size="10.8" fill="#000000">TCP (порт 5432)</text>
+<line x1="548" y1="208" x2="1032" y2="208" stroke="#000000" stroke-width="1.0"/>
+<line x1="764" y1="208" x2="764" y2="258" stroke="#000000" stroke-width="1.0"/>
+<text x="562.0" y="236.8" text-anchor="start" font-family="DejaVu Sans" font-size="11.0" font-weight="bold" fill="#000000">Сетевой уровень</text>
+<text x="778.0" y="236.8" text-anchor="start" font-family="DejaVu Sans" font-size="10.8" fill="#000000">IPv4 / IPv6</text>
+<line x1="548" y1="258" x2="1032" y2="258" stroke="#000000" stroke-width="1.0"/>
+<line x1="764" y1="258" x2="764" y2="308" stroke="#000000" stroke-width="1.0"/>
+<text x="562.0" y="286.9" text-anchor="start" font-family="DejaVu Sans" font-size="11.0" font-weight="bold" fill="#000000">Канальный уровень</text>
+<text x="778.0" y="286.8" text-anchor="start" font-family="DejaVu Sans" font-size="10.8" fill="#000000">Loopback / Docker Bridge / LAN</text>
+</svg>

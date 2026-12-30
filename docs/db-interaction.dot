@@ -1,0 +1,18 @@
+digraph DBInteraction {
+  graph [rankdir=TB, pad="0.35", nodesep="0.45", ranksep="0.55", bgcolor="#ffffff", fontname="DejaVu Sans", fontsize=13];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#1e293b", fillcolor="#f8fafc", penwidth=1.4];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#334155", penwidth=1.3];
+
+  handler [label="HTTP-обработчик (internal/server/handlers.go)\nПриём и валидация JSON-запроса"];
+  store [label="Интерфейс хранилища SecretStore (internal/server/server.go)\nАбстракция операций доступа к данным"];
+  dbpkg [label="Слой репозитория (internal/database/database.go)\nФормирование параметризованных SQL-запросов ($1, $2, ...)"];
+  sqlstd [label="Стандартный пакет Go database/sql\nПул соединений (*sql.DB), управление транзакциями (*sql.Tx)"];
+  pq [label="Драйвер github.com/lib/pq\nБинарный сетевой протокол PostgreSQL Frontend/Backend (TCP/IP)"];
+  pg [shape=cylinder, fillcolor="#e2e8f0", label="СУБД PostgreSQL 18 (база данных secrets_db)\nПроверка внешних ключей, блокировка строк SELECT FOR UPDATE"];
+
+  handler -> store [label="Вызов метода бизнес-логики"];
+  store -> dbpkg [label="Реализация интерфейса *database.DB"];
+  dbpkg -> sqlstd [label="QueryRowContext / ExecContext / BeginTx"];
+  sqlstd -> pq [label="Интерфейс driver.Conn / driver.Tx"];
+  pq -> pg [label="TCP-соединение 127.0.0.1:5432", dir=both];
+}

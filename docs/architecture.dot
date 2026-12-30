@@ -1,0 +1,43 @@
+digraph Architecture {
+  graph [rankdir=LR, pad="0.35", nodesep="0.5", ranksep="0.8", bgcolor="#ffffff", fontname="DejaVu Sans", fontsize=14];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#1e293b", fillcolor="#f8fafc", penwidth=1.4, margin="0.2,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#334155", penwidth=1.3];
+
+  subgraph cluster_client {
+    label="Клиентский уровень (Web-браузер / PWA)";
+    style="rounded,dashed";
+    color="#64748b";
+    bgcolor="#fcfaf5";
+    ui [label="SPA-интерфейс\n(HTML5 / CSS3 / ES Modules)"];
+    webcrypto [label="Модуль Web Crypto API\n(клиентское шифрование AES-256-GCM)\nКлюч остаётся в #hash ссылки", fillcolor="#fef3c7"];
+    qrgen [label="Модуль генерации QR-кода\n(Byte Mode, ECC-M, SVG/PNG)"];
+    ui -> webcrypto;
+    ui -> qrgen;
+  }
+
+  subgraph cluster_server {
+    label="Серверный уровень (Go HTTP-сервер)";
+    style="rounded,dashed";
+    color="#64748b";
+    bgcolor="#f8fafc";
+    router [label="Маршрутизатор REST API\nи Middleware (RBAC, Rate Limit, CSP)"];
+    srv_crypto [label="Серверное шифрование\n(crypto/aes + crypto/cipher GCM)\nи хеширование паролей (bcrypt)", fillcolor="#dcfce7"];
+    xlsx [label="Генератор отчётов\n(OpenXML .xlsx / CSV)"];
+    worker [label="Фоновый воркер очистки\nистёкших секретов (TTL)"];
+    router -> srv_crypto;
+    router -> xlsx;
+  }
+
+  subgraph cluster_db {
+    label="Уровень хранения данных";
+    style="rounded,dashed";
+    color="#64748b";
+    bgcolor="#f1f5f9";
+    pg [shape=cylinder, label="СУБД PostgreSQL\n(8 связанных таблиц в 3НФ:\nroles, users, ttl_policies,\nsecret_statuses, secrets,\nsecret_payloads, event_types,\naccess_events)", fillcolor="#e2e8f0"];
+  }
+
+  webcrypto -> router [label="HTTPS / JSON\n(только шифротекст без ключа)", dir=both];
+  srv_crypto -> pg [label="TCP/IP (порт 5432)\nдрайвер database/sql + lib/pq", dir=both];
+  xlsx -> pg [label="SQL-выборка", dir=both];
+  worker -> pg [label="Транзакционная\nочистка", dir=both];
+}
