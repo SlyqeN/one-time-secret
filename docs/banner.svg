@@ -49,6 +49,6 @@
   <text x="124" y="362" class="sub" fill="#1e1038" opacity=".75">Одноразовые ссылки на текст и файлы</text>
   <text x="122" y="359" class="sub">Одноразовые ссылки на текст и файлы</text>
   <rect x="122" y="396" width="510" height="58" rx="16" fill="#271b4a" fill-opacity=".80" stroke="#f6a6b2" stroke-opacity=".65" stroke-width="2.5"/>
-  <text x="377" y="435" text-anchor="middle" class="tag">Go · PostgreSQL 16 · Docker</text>
+  <text x="377" y="435" text-anchor="middle" class="tag">Go / PostgreSQL 16 / Docker</text>
 </g>
 </svg>
